@@ -4,6 +4,7 @@ const cookieParser = require('cookie-parser')
 const cors = require('cors');
 const { globalErrorHandle } = require('./Middlewares/globalError');
 const { notFoundHandler } = require('./Middlewares/notFound');
+const userRouter = require('./routes/user.router');
 
 const app = express();
 
@@ -18,7 +19,7 @@ app.use(cors({
 
 
 
-app.use(userRouter) 
+app.use('/api/v1/user',userRouter) 
 
 
 app.use(globalErrorHandle);

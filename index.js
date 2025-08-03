@@ -1,7 +1,7 @@
 const dotenv = require('dotenv');
+dotenv.config();
 const {mongoose} = require('mongoose');
 const app = require('./app');
-dotenv.config();
 
 
 const PORT = process.env.PORT || 3000;
