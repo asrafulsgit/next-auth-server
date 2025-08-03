@@ -72,24 +72,28 @@ const userLogin = async (req, res) => {
         process.env.JWT_REFRESH_TOKEN,
         { expiresIn: "7d" }
       );
-  
+      
       isExist.refreshtoken = refreshToken;
       await isExist.save();
   
       res.cookie("nextAuthAccesstoken", accessToken, {
         httpOnly: true,
-        secure: false,
-        sameSite: "Strict",
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "None",
         maxAge: 1000 * 60 * 20,
       });
       res.cookie("nextAuthRefreshtoken", refreshToken, {
         maxAge: 1000 * 60 * 60 * 24 * 7,
         httpOnly: true,
-        secure: false,
-        sameSite: "Strict",
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "None",
       });
   
       return res.status(200).send({
+        id: isExist._id,
+        name: isExist.name,
+        email: isExist.email,
+        token: accessToken,
         message: "Logged in successfully",
         success: true,
       })
