@@ -9,5 +9,8 @@ userRouter.post('/register', userRegister);
 userRouter.post('/login', userLogin);
 
 
+userRouter.get('/test',(req,res)=>{res.status(200).send({message : 'server side is ok'})})
+
+
 
 module.exports = userRouter;
